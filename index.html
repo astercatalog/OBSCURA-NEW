@@ -1,104 +1,67 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="OBSCURA : UNKNOWN TRANSMISSION ARCHIVE">
-  <title>OBSCURA : UNKNOWN TRANSMISSION ARCHIVE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19"><meta name="description" content="OBSCURA — Unknown Transmission Archive">
+  <title>OBSCURA | Unknown Transmission Archive</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="scanline" aria-hidden="true"></div>
-
-  <section class="intro-screen" id="introScreen" aria-label="受信演出">
-    <div class="intro-stars"></div>
-    <div class="signal-orbit"><i></i><i></i><i></i></div>
-    <p class="eyebrow">INCOMING TRANSMISSION</p>
-    <div class="signal-title" id="signalTitle">SIGNAL DETECTED</div>
-    <p class="signal-log" id="signalLog">SOURCE : UNIDENTIFIED</p>
-    <div class="signal-progress"><span id="signalProgress"></span></div>
-    <button class="skip-button" id="skipIntro">SKIP INTRO <span>↗</span></button>
-  </section>
-
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="OBSCURA HOME">OBSCURA<span>UNKNOWN TRANSMISSION ARCHIVE</span></a>
-    <nav aria-label="メインナビゲーション">
-      <a href="#home">HOME</a>
-      <a href="#archive">ARCHIVE</a>
-      <a href="#about">ABOUT</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-orb" aria-hidden="true"></div>
-      <div class="hero-hud hero-hud-left" aria-hidden="true"><span>SYS.ONLINE</span><b>⌁</b><span>SECTOR 07 / 19</span><i></i></div>
-      <div class="hero-hud hero-hud-right" aria-hidden="true"><span>LATENCY : 0.004</span><b>◉</b><span>UNKNOWN SIGNAL</span><i></i></div>
-      <div class="hero-crosshair" aria-hidden="true">＋</div>
-      <div class="hero-signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="hero-ghost hero-ghost-a" aria-hidden="true">SIGNAL LOST / SIGNAL FOUND</div><div class="hero-ghost hero-ghost-b" aria-hidden="true">DO NOT CLOSE THIS WINDOW</div>
-      <p class="eyebrow"><span class="status-dot"></span> TRANSMISSION RECEIVED / ARCHIVE OPEN</p>
-      <h1>OBSCURA</h1>
-      <p class="hero-subtitle">UNKNOWN TRANSMISSION ARCHIVE</p>
-      <div class="hero-rule"><span>✳</span></div>
-      <p class="hero-copy">観測された存在と、その物語を記録する。<br>ここは、未知の信号から見つかった小さなアーカイブ。</p>
-      <a class="enter-link" href="#archive"><span>ENTER THE ARCHIVE</span><b>↓</b></a>
-      <div class="hero-foot"><span>ARCHIVE STATUS : OPEN</span><span>UNKNOWN DATA : DETECTED</span></div>
-    </section>
-
-    <section class="archive-section" id="archive">
-      <div class="section-heading">
-        <div><p class="eyebrow">INDEX / 001</p><h2>ARCHIVE</h2><p class="section-caption">記録された存在</p></div>
-        <div class="record-total"><strong id="recordCount">01</strong><span>RECORDS</span></div>
-      </div>
-      <div class="filters">
-        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="名前・キーワードで検索" aria-label="名前・キーワードで検索"></label>
-        <label class="select-wrap"><span class="sr-only">性別で絞り込み</span><select id="genderFilter"><option value="">すべての性別</option><option value="女性">女性</option><option value="男性">男性</option><option value="その他">その他</option></select></label>
-        <label class="select-wrap"><span class="sr-only">並び替え</span><select id="sortFilter"><option value="name">名前順</option><option value="new">登録順</option></select></label>
-      </div>
-      <div class="character-grid" id="characterGrid"></div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="about-symbol">◈</div>
-      <div><p class="eyebrow">ABOUT THIS ARCHIVE</p><h2>AN ARCHIVE OF<br>IMAGINED EXISTENCE.</h2><p>OBSCURAは、個人による創作キャラクターと作品をまとめたアーカイブサイトです。<br>ここに並ぶのは、さまざまな世界から生まれたオリジナルの存在たち。</p></div>
-      <div class="about-index">FILE<br>NO. 000</div>
-    </section>
-  </main>
-
-  <footer><div class="footer-mark">OBSCURA</div><p>PERSONAL CREATIVE ARCHIVE / © 2026 ASTERCATALOG</p><p>掲載されているキャラクター、設定、イラスト等は個人の創作物です。</p></footer>
-
-  <div class="record-modal" id="recordModal" aria-hidden="true">
-    <div class="modal-backdrop" data-close-modal></div>
-    <article class="record-window" id="recordWindow" role="dialog" aria-modal="true" aria-labelledby="modalName">
-      <button class="modal-close" id="closeModal" aria-label="閉じる">×</button>
-      <div class="modal-topline"><span id="modalFileNo">FILE / 001</span><span>PERSONAL RECORD　／　<span class="live-mark">● LIVE DATA</span></span></div>
-      <div class="modal-visual">
-        <div class="visual-frame"><div class="visual-placeholder" id="visualPlaceholder"><span class="placeholder-mark">✧</span><span class="placeholder-label">IMAGE NOT LOADED</span></div><img id="modalImage" alt="" hidden></div>
-        <div class="visual-caption"><span id="modalKicker">CHARACTER RECORD</span><span id="modalImageCount">01 / 01</span></div>
-      </div>
-      <div class="modal-content">
-        <p class="eyebrow" id="modalEyebrow">RECORD IDENTIFIED</p>
-        <h2 id="modalName">CHARACTER NAME</h2>
-        <p class="modal-meta" id="modalMeta"></p>
-        <div class="modal-tabs" role="tablist" aria-label="記録の種類">
-          <button class="tab-button active" data-tab="profile" role="tab" aria-selected="true">PROFILE</button>
-          <button class="tab-button" data-tab="prompt" role="tab" aria-selected="false">PROMPT</button>
-          <button class="tab-button" data-tab="library" role="tab" aria-selected="false">LIBRARY</button>
-        </div>
-        <section class="tab-panel active" id="panel-profile" role="tabpanel"><div id="profileContent" class="profile-content"></div></section>
-        <section class="tab-panel" id="panel-prompt" role="tabpanel"><div class="panel-title-row"><h3>PROMPT ARCHIVE</h3><button class="text-button" id="copyAllButton">COPY ALL ↗</button></div><p class="panel-help">登録されたプロンプトを閲覧・コピーできます。</p><div id="promptContent"></div></section>
-        <section class="tab-panel" id="panel-library" role="tabpanel"><h3 class="panel-title">IMAGE LIBRARY</h3><p class="panel-help" id="libraryNote">登録したイラストを閲覧できます。</p><div class="library-grid" id="libraryContent"></div></section>
-      </div>
-      <div class="modal-bottomline"><span>OBSCURA ARCHIVE SYSTEM</span><span>END OF RECORD</span></div>
-    </article>
+  <div class="noise" aria-hidden="true"></div><div class="cursor-glow" aria-hidden="true"></div>
+  <div id="intro" class="intro" aria-label="Opening sequence">
+    <div class="intro-stars"></div><div class="intro-orb"></div>
+    <div class="intro-copy"><span id="intro-phase">INCOMING SIGNAL</span><strong>OBSCURA</strong><small id="intro-sub">A TRANSMISSION HAS REACHED THE OUTER EDGE.</small><div class="intro-progress"><i></i></div></div>
+    <button id="skip-intro" class="skip">SKIP INTRO ↗</button>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <header class="topbar">
+    <button class="brand" data-page="home"><span class="brand-mark">◈</span><span>OBSCURA<small>UNKNOWN TRANSMISSION ARCHIVE</small></span></button>
+    <div class="top-status"><i></i> SYSTEM ONLINE <span class="status-divider">/</span> <span id="clock">--:--:--</span></div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="メニュー">☰</button>
+  </header>
+  <nav class="nav" id="main-nav" aria-label="メインメニュー">
+    <button class="nav-link active" data-page="home"><span>00</span> HOME</button>
+    <button class="nav-link" data-page="archive"><span>01</span> ARCHIVE</button>
+    <button class="nav-link" data-page="discovery"><span>02</span> DISCOVERY</button>
+    <button class="nav-link" data-page="transmission"><span>03</span> TRANSMISSION</button>
+    <button class="nav-link" data-page="about"><span>04</span> ABOUT</button>
+    <button class="nav-link" data-page="extra"><span>05</span> EXTRA</button>
+  </nav>
+  <main id="app">
+    <section class="page active" id="page-home">
+      <div class="home-grid"><div class="home-main">
+        <div class="eyebrow"><span class="pulse-dot"></span> DEEP SPACE OBSERVATION NETWORK <span class="eyebrow-line"></span> <span>NO. 00-Ω</span></div>
+        <div class="hero-title"><span class="hero-kicker">WELCOME TO THE UNKNOWN</span><h1>OBSCURA<span class="title-star">✳</span></h1><p class="hero-jp">まだ名のない存在たちの、記録保管庫。</p><p class="hero-desc">A quiet archive for the lives, worlds, and signals<br class="desktop-only"> that drift beyond the known universe.</p></div>
+        <div class="hero-actions"><button class="primary-btn" data-page="archive">OPEN THE ARCHIVE <span>↗</span></button><button class="text-btn" data-page="about">ABOUT THIS SYSTEM <span>＋</span></button></div>
+        <div class="home-bottom"><div class="micro-label">CURRENT TRANSMISSION</div><p id="home-transmission">「ここではないどこかから、記録が届いている。」</p><span class="micro-code">SIG / 000.∞ / LISTENING...</span></div>
+      </div><div class="home-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="planet"><div class="planet-shade"></div><div class="planet-ring"></div></div><span class="satellite sat-a">✧</span><span class="satellite sat-b">·</span><span class="satellite sat-c">✦</span><div class="visual-coord coord-a">35° 39' 12.0" N<br>139° 42' 18.0" E</div><div class="visual-coord coord-b">OBSERVATION<br>SECTOR 07 / UNKNOWN</div><div class="visual-cross">＋</div></div></div>
+      <div class="home-panels"><article class="info-panel"><div class="panel-head"><span>ARCHIVE STATUS</span><span class="panel-code">SYS.01</span></div><strong id="home-count">000</strong><p>REGISTERED RECORDS</p><div class="panel-rule"><i></i></div><button data-page="archive">VIEW DATABASE ↗</button></article><article class="info-panel"><div class="panel-head"><span>UNIDENTIFIED SIGNAL</span><span class="panel-code">SYS.02</span></div><strong class="signal-word">ACTIVE<span>_</span></strong><p>AN UNKNOWN SIGNAL IS DRIFTING.</p><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button data-page="transmission">LISTEN TO SIGNAL ↗</button></article><article class="info-panel"><div class="panel-head"><span>RANDOM ACCESS</span><span class="panel-code">SYS.03</span></div><strong class="random-symbol">◌</strong><p>FIND SOMETHING UNEXPECTED.</p><div class="panel-rule"><i></i></div><button data-page="discovery">START DISCOVERY ↗</button></article></div>
+      <div class="home-footer"><span>OBSCURA ARCHIVE SYSTEM</span><span>NO SIGNAL IS EVER TRULY LOST.</span><span>EST. UNKNOWN</span></div>
+    </section>
+    <section class="page" id="page-archive">
+      <div class="page-heading"><div><div class="eyebrow">DATABASE / INDEX 01</div><h2>ARCHIVE<span class="heading-mark">.</span></h2><p>記録された存在を閲覧する。まだ何も登録されていない場所にも、可能性は眠っている。</p></div><button class="outline-btn" id="add-character">＋ NEW RECORD</button></div>
+      <div class="archive-toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="ALL">ALL <small>全記録</small></button><button class="filter" data-filter="EARTH">EARTH <small>地球</small></button><button class="filter" data-filter="OTHERWORLD">OTHERWORLD <small>異世界</small></button><button class="filter" data-filter="OUTER SPACE">OUTER SPACE <small>宇宙</small></button><button class="filter" data-filter="UNKNOWN">UNKNOWN <small>不明</small></button></div><div class="archive-tools"><input id="search-records" type="search" placeholder="SEARCH RECORD..." aria-label="記録を検索"><select id="sort-records" aria-label="並び替え"><option value="new">NEWEST</option><option value="old">OLDEST</option><option value="az">NAME A-Z</option></select></div></div>
+      <div class="archive-meta"><span id="record-count">0 RECORDS FOUND</span><span>DATABASE CONNECTION <i class="online-dot"></i> STABLE</span></div><div id="character-grid" class="character-grid"></div>
+    </section>
+    <section class="page" id="page-discovery">
+      <div class="page-heading"><div><div class="eyebrow">RANDOM ACCESS / INDEX 02</div><h2>DISCOVERY<span class="heading-mark">.</span></h2><p>アーカイブの中から、まだ出会っていない存在を探す。</p></div></div>
+      <div class="discovery-stage"><div class="discovery-radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-sweep"></div><span>SCAN<br>UNKNOWN</span><i class="radar-point"></i></div><div class="discovery-copy"><span class="micro-label">UNPREDICTABLE ENCOUNTER</span><h3>何かが、こちらを見つけた。</h3><p>記録の中からランダムにひとつを観測します。登録がまだない場合は、最初の記録を待機しています。</p><button class="primary-btn" id="discover-btn">BEGIN SCANNING <span>↗</span></button><div id="discovery-result" class="discovery-result"><span>AWAITING INPUT</span><strong>---</strong><small>NO TARGET SELECTED</small></div></div></div>
+    </section>
+    <section class="page" id="page-transmission">
+      <div class="page-heading"><div><div class="eyebrow">SIGNAL LOG / INDEX 03</div><h2>TRANSMISSION<span class="heading-mark">.</span></h2><p>どこかから届いた、断片的な通信記録。</p></div><div class="live-label"><i></i> RECEIVING</div></div>
+      <div class="transmission-layout"><div class="signal-console"><div class="console-top"><span>INCOMING / FREQUENCY 88.∞</span><span>LIVE FEED</span></div><div class="waveform" aria-hidden="true"></div><div class="console-main"><span class="micro-label">LATEST SIGNAL</span><p id="signal-main">「あなたがここに来ることは、最初から記録されていた。」</p><small>ORIGIN: UNKNOWN / DECODE: PARTIAL</small></div><div class="console-bottom"><span>ENCRYPTION: UNSTABLE</span><span>PACKET LOSS: 03.8%</span></div></div><div class="transmission-side"><div class="micro-label">ARCHIVE FRAGMENTS</div><div id="signal-list" class="signal-list"></div><button class="outline-btn" id="new-signal">↻ RECEIVE ANOTHER</button></div></div>
+    </section>
+    <section class="page" id="page-about">
+      <div class="page-heading"><div><div class="eyebrow">SYSTEM INFORMATION / INDEX 04</div><h2>ABOUT<span class="heading-mark">.</span></h2><p>この場所について。</p></div></div>
+      <div class="about-layout"><div class="about-emblem"><div class="emblem-orbit"></div><div class="emblem-core">◈</div><span>O / A</span></div><div class="about-text"><span class="micro-label">WHAT IS OBSCURA?</span><h3>未知を、記録する。</h3><p>OBSCURAは、創作したキャラクターや世界観を保管するための、小さな宇宙のアーカイブです。</p><p>ここにある記録は、ひとつひとつが独立した世界。プロフィール、プロンプト、ギャラリーを通して、その存在の輪郭を残していきます。</p><p>まだ登録されていない場所も、これから出会う存在も。すべてはこのアーカイブの一部です。</p><div class="about-facts"><div><small>ARCHIVE TYPE</small><strong>PERSONAL CREATION DATABASE</strong></div><div><small>KNOWN UNIVERSE</small><strong>LIMITLESS / UNDEFINED</strong></div><div><small>SYSTEM STATUS</small><strong class="green-text">OPERATIONAL</strong></div></div></div></div>
+    </section>
+    <section class="page" id="page-extra">
+      <div class="page-heading"><div><div class="eyebrow">SIDE EXPERIMENT / INDEX 05</div><h2>EXTRA<span class="heading-mark">.</span></h2><p>アーカイブの外側にある、小さな実験室。</p></div></div>
+      <div class="playground"><div class="playground-head"><span class="micro-label">CHARACTER PLAYGROUND / BETA</span><span class="beta-tag">IN DEVELOPMENT</span></div><h3>ちいさな観測対象たち。</h3><p>キャラクターのミニキャラ画像を追加すると、ここで自由に遊べるようにする予定です。今は実験室の準備中。</p><div class="playground-floor"><div class="floor-orbit"></div><div class="playground-placeholder"><span>✧</span><strong>PLAYGROUND IS WAITING</strong><small>MINIATURE FORMS WILL APPEAR HERE</small></div><div class="floor-star fs1">✦</div><div class="floor-star fs2">·</div><div class="floor-star fs3">✧</div></div><div class="playground-note"><span>01 / FUTURE EXPERIMENT</span><span>キャラクターごとのリアクション・ランダムな集合・小物の配置などを追加予定。</span></div></div>
+    </section>
+    <section class="page" id="page-detail"><div class="detail-top"><button class="back-link" id="back-archive">← BACK TO ARCHIVE</button><span class="micro-label" id="detail-code">RECORD / --</span></div><div id="detail-content"></div></section>
+  </main>
+  <footer class="site-footer"><span>OBSCURA <b>◈</b> UNKNOWN TRANSMISSION ARCHIVE</span><span>ALL RECORDS ARE FRAGMENTS OF A WORLD.</span><span id="footer-year">© 2026</span></footer>
+  <div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-close-modal aria-label="閉じる">×</button><div class="eyebrow">NEW ARCHIVE RECORD</div><h3 id="modal-title">REGISTER A CHARACTER</h3><form id="character-form"><label>NAME <input name="name" required maxlength="60" placeholder="Character name"></label><label>AGE / NOTE <input name="age" maxlength="80" placeholder="例：17歳 / 不明"></label><label>CATEGORY <select name="category"><option>EARTH</option><option>OTHERWORLD</option><option>OUTER SPACE</option><option>UNKNOWN</option></select></label><label>SHORT DESCRIPTION <textarea name="description" rows="3" placeholder="この存在について"></textarea></label><div class="form-actions"><button type="button" class="text-btn" data-close-modal>CANCEL</button><button class="primary-btn" type="submit">CREATE RECORD ↗</button></div></form></div></div>
+  <div id="toast" class="toast" role="status"></div>
   <script src="script.js"></script>
-</body>
-</html>
+</body></html>
