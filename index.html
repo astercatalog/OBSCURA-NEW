@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>OBSCURA | Unknown Transmission Archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="intro-screen" id="introScreen" aria-label="OBSCURA startup sequence">
+    <div class="intro-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="intro-nebula nebula-a" aria-hidden="true"></div><div class="intro-nebula nebula-b" aria-hidden="true"></div>
+    <div class="intro-arrival-flash" aria-hidden="true"></div>
+    <div class="intro-horizon" aria-hidden="true"></div>
+    <div class="intro-distant-world" aria-hidden="true"></div>
+    <div class="intro-orbit orbit-one" aria-hidden="true"></div>
+    <div class="intro-orbit orbit-two" aria-hidden="true"></div>
+    <div class="intro-world" aria-hidden="true"><span></span><i></i></div>
+    <div class="intro-satellite" aria-hidden="true">✦</div>
+    <div class="intro-comet" aria-hidden="true"></div>
+    <div class="intro-scan-ring" aria-hidden="true"></div>
+    <div class="intro-scene-readout scene-readout-starfield" aria-hidden="true">DEEP SPACE / DRIFTING</div>
+    <div class="intro-scene-readout scene-readout-arrival" aria-hidden="true">UNMAPPED OBJECT / AHEAD</div>
+    <div class="intro-content">
+      <p class="intro-kicker" id="introKicker">NAVIGATION LOST / DEEP SPACE</p>
+      <p class="intro-status" id="introStatus">UNKNOWN REGION DETECTED<span class="intro-dots">...</span></p>
+      <div class="intro-progress"><span id="introProgress"></span></div>
+      <h1 class="intro-logo" id="introLogo">OBSCURA</h1>
+      <p class="intro-welcome" id="introWelcome">UNKNOWN TRANSMISSION ARCHIVE</p>
+    </div>
+    <button class="intro-skip" id="introSkip" type="button">SKIP INTRO <span>↗</span></button>
+    <span class="intro-coordinate">SIGNAL ORIGIN: UNIDENTIFIED</span>
+  </section>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-flare" id="cursorFlare" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#home" data-page="home">OBSCURA<span>®</span></a>
+    <div class="system-status"><i></i> SYSTEM ONLINE <b>／</b> SYS.02.11</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニュー">☰</button>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="home-grid">
+        <div class="home-copy">
+          <div class="eyebrow"><span class="signal-dot"></span> INCOMING TRANSMISSION / 001</div>
+          <div class="planet-wrap">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="planet"><span></span></div>
+            <div class="satellite">✦</div>
+            <div class="star star-a">✧</div><div class="star star-b">·</div><div class="star star-c">✦</div>
+          </div>
+          <h1>OBSCURA</h1>
+          <p class="subtitle">UNKNOWN TRANSMISSION ARCHIVE</p>
+          <div class="home-message">
+            <span class="tiny-label">SIGNAL STATUS</span>
+            <p>未知の信号を受信しました。</p>
+            <p class="muted">アーカイブへの接続を開始できます。</p>
+          </div>
+          <div class="signal-stream" aria-live="polite">
+            <span class="stream-label"><i></i> LIVE SIGNAL</span>
+            <span class="stream-message" id="signalMessage">quiet channel / awaiting transmission</span>
+            <span class="stream-code" id="signalCode">--:--:--</span>
+          </div>
+          <button class="primary-button" data-page="archive"><span>ACCESS ARCHIVE</span><b>↗</b></button>
+        </div>
+
+        <div class="terminal-panel">
+          <div class="panel-head"><span>◇ NAVIGATION TERMINAL</span><span>NO. 001</span></div>
+          <button class="nav-tile featured" data-page="archive">
+            <span class="tile-index">01 / MAIN DATABASE</span><strong>ARCHIVE</strong>
+            <small>CHARACTER DATABASE</small><b class="tile-arrow">↗</b>
+            <span class="tile-decoration">◉</span>
+          </button>
+          <div class="tile-row">
+            <button class="nav-tile" data-page="discovery"><span class="tile-index">02</span><strong>DISCOVERY</strong><small>OBSERVATION INDEX</small><b class="tile-arrow">↗</b></button>
+            <button class="nav-tile" data-page="transmission"><span class="tile-index">03</span><strong>TRANSMISSION</strong><small>SYSTEM LOG</small><b class="tile-arrow">↗</b></button>
+          </div>
+          <div class="tile-row">
+            <button class="nav-tile" data-page="about"><span class="tile-index">04</span><strong>ABOUT</strong><small>ABOUT THIS ARCHIVE</small><b class="tile-arrow">↗</b></button>
+            <button class="nav-tile extra-tile" data-page="extra"><span class="tile-index">05 / SIDE AREA</span><strong>EXTRA</strong><small>CHARACTER PLAYGROUND</small><b class="tile-arrow">↗</b></button>
+          </div>
+          <div class="panel-foot"><span>COORD. 35° / 139°</span><span>UNKNOWN SIGNAL DETECTED <i class="blink">▮</i></span></div>
+        </div>
+      </div>
+      <div class="home-observatory-strip" aria-label="観測ステータス">
+        <div class="observatory-cell"><span class="observatory-label">OBSERVATORY</span><strong>SECTOR 07 <i>●</i></strong><small>DEEP SPACE STATION</small></div>
+        <div class="observatory-cell"><span class="observatory-label">ORBITAL SCAN</span><strong><span class="scan-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> STABLE</strong><small>CELESTIAL BODY / 03</small></div>
+        <div class="observatory-cell"><span class="observatory-label">SIGNAL TRACE</span><strong>0x7A <i class="trace-pulse">✧</i></strong><small>UNKNOWN SOURCE</small></div>
+      </div>
+      <div class="home-bottom"><span>PLEASE HANDLE THE RECORDS WITH CARE.</span><span class="secret-line">can you hear me?</span><span>EST. 20XX — OBSCURA ARCHIVE</span></div>
+    </section>
+
+    <section class="page" id="archive">
+      <div class="page-heading">
+        <div><div class="eyebrow">DATABASE / 01</div><h2>CHARACTER <em>ARCHIVE</em></h2><p>登録されたキャラクターの記録を閲覧できます。</p></div>
+        <div class="record-count"><strong id="recordCount">01</strong><span>RECORDS FOUND</span></div>
+      </div>
+      <div class="filter-panel">
+        <div class="filter-label">CLASSIFICATION <span>／ SELECT CATEGORY</span></div>
+        <div class="category-tabs" id="categoryTabs">
+          <button class="category active" data-category="all">ALL <small>全記録</small></button>
+          <button class="category" data-category="earth">EARTH <small>地球</small></button>
+          <button class="category" data-category="otherworld">OTHERWORLD <small>異世界</small></button>
+          <button class="category" data-category="space">OUTER SPACE <small>宇宙</small></button>
+          <button class="category" data-category="unknown">UNKNOWN <small>不明</small></button>
+        </div>
+        <div class="filter-tools">
+          <input id="searchInput" type="search" placeholder="SEARCH RECORD..." aria-label="キャラクター検索">
+          <select id="sortSelect" aria-label="並び順"><option value="name">NAME / 名前順</option><option value="new">NEWEST / 新着順</option></select>
+        </div>
+      </div>
+      <div class="character-grid" id="characterGrid">
+        <button class="character-card" data-name="白鐘クロエ" data-category="earth" data-fullname="白鐘クロエ" data-info="黒髪と鮮やかなピンクのインナーカラー。ゴシックロリータを好む少女。" data-color="#ee8bbd" data-theme="theme-chloe" data-motif="✿" data-mark="C" data-class="EARTH / HUMAN" data-note="黒とピンクを基調にした、クロエ専用の記録デザイン。詳しいプロフィールや画像は、元データを受け取り次第反映できます。">
+          <div class="cover-placeholder"><span class="cover-mark">O</span><span class="cover-code">REC.001 / EARTH</span><span class="cover-caption">IMAGE NOT SET</span></div>
+          <div class="card-meta"><span>01 / HUMAN</span><span>EARTH</span></div>
+          <strong>クロエ</strong><span class="card-sub">白鐘クロエ</span>
+        </button>
+        <div class="empty-card"><span>＋</span><p>NEW RECORD</p><small>CHARACTER DATA CAN BE ADDED HERE</small></div>
+      </div>
+    </section>
+
+    <section class="page" id="extra">
+      <div class="page-heading"><div><div class="eyebrow">SIDE AREA / 05</div><h2>CHARACTER <em>PLAYGROUND</em></h2><p>記録の外側にある、小さな休憩所。</p></div><div class="record-count"><strong id="playgroundCount">01</strong><span>VISITORS</span></div></div>
+      <div class="playground-shell">
+        <div class="playground-head"><span>◇ UNOFFICIAL TEST SPACE</span><span>NO TASK / JUST PLAY</span></div>
+        <div class="playground-stage" id="playgroundStage" aria-label="ミニキャラの遊び場">
+          <div class="playground-orbit orbit-pg-one"></div><div class="playground-orbit orbit-pg-two"></div>
+          <span class="playground-planet planet-pg-one"></span><span class="playground-planet planet-pg-two"></span>
+          <div class="playground-stars" aria-hidden="true">✦　·　✧　　　·　✦　　　✧　·</div>
+          <div class="playground-visitors" id="playgroundVisitors"></div>
+          <div class="playground-caption">A QUIET PLACE BETWEEN RECORDS</div>
+        </div>
+        <div class="playground-controls"><div class="playground-selected"><span class="tiny-label">CURRENT VISITOR</span><strong id="playgroundName">クロエ</strong><span id="playgroundReaction">こちらを見ている。</span></div><div class="playground-buttons"><button class="primary-button" id="playgroundRefresh" type="button"><span>CALL VISITORS</span><b>↻</b></button><button class="text-button" id="playgroundInteract" type="button">TAP / INTERACT ✧</button></div></div>
+        <p class="playground-footnote">ミニキャラ画像はキャラクターごとに後から登録できます。画像がない場合は仮の表示になります。</p>
+      </div>
+    </section>
+
+    <section class="page" id="discovery">
+      <div class="page-heading"><div><div class="eyebrow">OBSERVATION / 03</div><h2>DAILY <em>DISCOVERY</em></h2><p>アーカイブから、ひとつの記録を観測します。</p></div><div class="record-count"><strong id="discoveryCount">01</strong><span>KNOWN RECORDS</span></div></div>
+      <div class="discovery-console">
+        <div class="discovery-console-head"><span>◇ RANDOM OBSERVATION</span><span>FIELD NOTE / 03-A</span></div>
+        <div class="discovery-result" id="discoveryResult">
+          <div class="discovery-symbol" aria-hidden="true"><span>✧</span><i></i></div>
+          <div class="discovery-copy"><span class="tiny-label">TODAY'S OBSERVATION TARGET</span><h3 id="discoveryName">白鐘クロエ</h3><p id="discoveryInfo">黒髪と鮮やかなピンクのインナーカラー。ゴシックロリータを好む少女。</p><span class="discovery-class" id="discoveryClass">EARTH / HUMAN</span></div>
+        </div>
+        <div class="discovery-actions"><button class="primary-button" id="rescanButton" type="button"><span>RESCAN SIGNAL</span><b>↻</b></button><button class="text-button" id="openDiscoveryRecord" type="button">OPEN RECORD ↗</button></div>
+        <p class="discovery-footnote">観測対象は登録済みのキャラクターから選ばれます。</p>
+      </div>
+    </section>
+
+    <section class="page" id="transmission">
+      <div class="page-heading"><div><div class="eyebrow">SYSTEM / 04</div><h2>TRANSMISSION <em>LOG</em></h2><p>このアーカイブに残された通信記録。</p></div></div>
+      <div class="log-list">
+        <div><time>20XX.01.01</time><span class="log-state">SYSTEM</span><p>OBSCURA archive initialized.</p></div>
+        <div><time>20XX.01.02</time><span class="log-state warning">UNKNOWN</span><p>未確認の信号を検出しました。</p></div>
+        <div><time>20XX.01.03</time><span class="log-state">SYSTEM</span><p>新しい記録領域を確保しました。</p></div>
+        <div class="corrupt"><time>--.--.--</time><span class="log-state warning">CORRUPTED</span><p>someone is still inside.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="page-heading"><div><div class="eyebrow">INFORMATION / 05</div><h2>ABOUT <em>OBSCURA</em></h2><p>このアーカイブについて。</p></div></div>
+      <div class="about-panel"><div class="about-symbol">◎</div><div><span class="tiny-label">UNKNOWN TRANSMISSION ARCHIVE</span><h3>OBSCURA</h3><p>オリジナルキャラクターを記録・紹介するための個人アーカイブサイトです。</p><p class="muted">掲載されているキャラクター・設定・画像等は制作者による創作物です。無断転載・無断使用はご遠慮ください。</p></div></div>
+    </section>
+  </main>
+
+  <footer><span>OBSCURA ARCHIVE</span><span>ALL RECORDS ARE PERSONAL CREATIONS.</span><button data-page="home">RETURN TO HOME ↑</button></footer>
+
+  <div class="character-modal" id="characterModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <article class="modal-window theme-default" id="modalWindow">
+      <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
+      <div class="modal-cover"><img class="modal-portrait" id="modalPortrait" alt="" hidden><span class="modal-motif" id="modalMotif">✧</span><span class="cover-mark" id="modalMark">O</span><span class="cover-code">CHARACTER RECORD / 001</span><span class="modal-cover-caption" id="modalCoverCaption">EARTH / HUMAN</span></div>
+      <div class="modal-content"><div class="eyebrow">PERSONAL DATA / EARTH</div><h2 id="modalName">白鐘クロエ</h2><p id="modalInfo">黒髪と鮮やかなピンクのインナーカラー。ゴシックロリータを好む少女。</p>
+        <table><tbody><tr><th>NAME</th><td id="modalShort">クロエ</td></tr><tr><th>CLASS</th><td id="modalClass">EARTH / HUMAN</td></tr><tr><th>STATUS</th><td>REGISTERED</td></tr></tbody></table>
+        <p class="modal-hint" id="modalHint">この記録の詳細データは、順次追加されます。</p>
+        <div class="character-tabs" role="tablist" aria-label="キャラクター情報">
+          <button class="character-tab active" type="button" data-character-tab="profile">PROFILE</button>
+          <button class="character-tab" type="button" data-character-tab="prompt">PROMPT</button>
+          <button class="character-tab" type="button" data-character-tab="gallery">GALLERY</button>
+        </div>
+        <div class="character-tab-panel active" id="characterProfilePanel">
+          <div class="profile-terminal-head"><span class="tiny-label">PERSONAL DATA / RECORD VIEW</span><span class="profile-live"><i></i> DATA LINKED</span></div>
+          <div class="profile-terminal-grid" id="profileTerminalGrid">
+            <div class="profile-data-cell"><span>NAME</span><strong id="profileName">白鐘クロエ</strong></div>
+            <div class="profile-data-cell"><span>CLASS</span><strong id="profileClass">EARTH / HUMAN</strong></div>
+            <div class="profile-data-cell"><span>STATUS</span><strong>REGISTERED</strong></div>
+            <div class="profile-data-cell"><span>RECORD ID</span><strong id="profileRecordId">REC.001</strong></div>
+          </div>
+          <div class="profile-terminal-section"><span class="tiny-label">DESCRIPTION / 概要</span><p class="profile-panel-copy">このキャラクターのプロフィール記録。</p></div>
+          <div class="profile-terminal-section"><span class="tiny-label">ADDITIONAL NOTES / 備考</span><p class="profile-note-copy">詳細データは順次追加されます。</p></div>
+          <div class="profile-terminal-foot"><span>OBSCURA DATABASE</span><span>END OF RECORD // <b id="profileRecordMark">001</b></span></div>
+        </div>
+        <div class="character-tab-panel" id="characterPromptPanel">
+          <div class="prompt-terminal-head"><span class="tiny-label">GENERATION DATA / PROMPT ARCHIVE</span><span class="prompt-status">READ ONLY</span></div>
+          <section class="prompt-field"><div class="prompt-field-head"><label for="positivePrompt">01 / POSITIVE PROMPT</label><button type="button" class="prompt-copy" data-copy-prompt="positivePrompt">COPY ↗</button></div><textarea id="positivePrompt" readonly placeholder="NO PROMPT DATA REGISTERED"></textarea></section>
+          <section class="prompt-field"><div class="prompt-field-head"><label for="negativePrompt">02 / NEGATIVE PROMPT</label><button type="button" class="prompt-copy" data-copy-prompt="negativePrompt">COPY ↗</button></div><textarea id="negativePrompt" readonly placeholder="NO NEGATIVE PROMPT DATA REGISTERED"></textarea></section>
+          <p class="prompt-footnote">PROMPT DATA IS STORED PER CHARACTER RECORD.</p>
+        </div>
+        <div class="character-tab-panel" id="characterGalleryPanel"><div class="character-gallery-grid" id="characterGalleryGrid"><div class="character-gallery-empty">NO IMAGE DATA<br><small>このキャラクターの画像はまだ登録されていません。</small></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="toast" id="toast">SIGNAL RECEIVED</div>
+  <script src="script.js"></script>
+</body>
+</html>
